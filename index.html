@@ -161,7 +161,7 @@ const STEPS_GOAL=8000;
 const SCHEMA = {
   Ma:{label:"Maandag",type:"Full body A",color:"#C8873A",
     note:"Chest eerst, 1 tot 2 reps in de tank. Squat op RPE 7: je loopt morgen. Geen tijd meer? Laat de calf raises vallen.",exercises:[
-    {id:"incline_db",block:"1",name:"Incline Dumbbell Press (30°)",sets:4,min:6,max:10,rest:120,start:26,inc:2,chest:true,tip:"Per dumbbell. 3 sec zakken, pauze in de stretch."},
+    {id:"incline_smith",block:"1",name:"Incline Smith Machine Press (30°)",sets:4,min:6,max:10,rest:120,start:70,inc:2.5,chest:true,tip:"Begin op 70 kg, 75 pas als je alle 4 de sets 10 haalt. 3 sec zakken, pauze in de stretch. Smith bezet? Incline DB press, 26 kg per hand."},
     {id:"cable_fly",block:"2",name:"Cable Fly (op borsthoogte)",sets:2,min:10,max:15,rest:90,start:null,inc:2.5,chest:true,tip:"Gewicht per kant. Diep in de stretch. Kabels bezet? Flat DB fly."},
     {id:"pullups",block:"3",name:"Pull-ups (zwaar)",sets:4,min:6,max:8,rest:120,mode:"bw",tip:"Dicht bij je max. Gewicht = extra kg (0 = eigen gewicht). Onder 5 reps? Aanvullen met band."},
     {id:"squat",block:"4",name:"Back Squat",sets:3,min:5,max:6,rest:150,start:80,inc:2.5,rampTo:100,tip:"RPE 7, geen sets tot falen."},
@@ -251,7 +251,7 @@ function macrosFor(date){return SCHEMA[dayOf(date)]?.run?MACROS_RUN:MACROS_LIFT}
 // Doelen eind maart 2027
 const GOALS=[
   {id:"bench",label:"Bench",w:80,r:8},
-  {id:"incline_db",label:"Incline DB",w:32,r:8},
+  {id:"incline_smith",label:"Incline Smith",w:80,r:8},
   {id:"squat",label:"Squat",w:110,r:6},
   {id:"low_incline_db",label:"Low-incline DB",w:32,r:10},
   {id:"pullups",label:"Pull-ups eigen gewicht",bw:true,r:10},
@@ -621,7 +621,7 @@ function toggleZ2(day,exId){
 // ── CHEST-VOLUME ─────────────────────────────────────────────────────────────
 function chestTarget(week){return 19} // A 4+2, B 4+3, C 4+2
 // Chest-oefeningen uit eerdere blokken, zodat oude weken eerlijk meetellen
-const OLD_CHEST=["incline_smith","pec_deck"];
+const OLD_CHEST=["pec_deck"];
 function chestSetsInWeek(ws){
   const we=addDays(ws,6);let n=0;
   for(const k of Object.keys(DB.sessions)){

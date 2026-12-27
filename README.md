@@ -35,7 +35,7 @@ Geen installatie nodig.
 
 ### Dashboard
 - Gewicht: 7-daags gemiddelde met cut-advies (0,3 tot 0,8 kg eraf per week, anders 150 kcal erbij of eraf). Doel ~90 kg. Eén meting per dag.
-- Doelen eind maart: bench 80 x 8, incline DB 32 x 8, low-incline DB 32 x 10, squat 110 x 6, pull-ups 3 x 10 met eigen gewicht.
+- Doelen eind maart: bench 80 x 8, incline Smith 80 x 8, low-incline DB 32 x 10, squat 110 x 6, pull-ups 3 x 10 met eigen gewicht.
 - Chest-volume per week (laatste 6 weken), zone 2-tempo-grafiek met de 7:00-lijn, laatste runs.
 - **Backup:** exporteer als JSON (deelmenu op iPhone) en importeer weer. Herinnering na 7 dagen zonder backup.
 - **Automatische backup:** koppel op het dashboard een privé GitHub-repo met een fine-grained token (alleen Contents: read/write op die ene repo). Elke wijziging wordt na 15 sec opgeslagen in `data/latest.json`, en elke week krijgt een eigen bestand `data/weeks/week-JJJJ-MM-DD.json`. Het token staat alleen lokaal op het apparaat (sleutel `gym_sync`) en gaat nooit mee in exports. Openbare repo's worden geweigerd.
@@ -53,7 +53,7 @@ Geen installatie nodig.
 
 | Dag | Sessie |
 |---|---|
-| Ma | Full body A: incline DB press, cable fly, pull-ups zwaar, squat, ab wheel, lateral raise, calf raise |
+| Ma | Full body A: incline Smith press, cable fly, pull-ups zwaar, squat, ab wheel, lateral raise, calf raise |
 | Di | Rustige run |
 | Wo | Full body B: bench, dips, pull-ups makkelijk, RDL, back extension, hanging leg raise, knee raise met draai, lateral raise |
 | Do | Intervallen, 4 x 4 min |
