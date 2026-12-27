@@ -161,7 +161,7 @@ const STEPS_GOAL=8000;
 const SCHEMA = {
   Ma:{label:"Maandag",type:"Full body A",color:"#C8873A",
     note:"Chest eerst, 1 tot 2 reps in de tank. Squat op RPE 7: je loopt morgen. Geen tijd meer? Laat de calf raises vallen.",exercises:[
-    {id:"incline_db",block:"1",name:"Incline Dumbbell Press (30°)",sets:4,min:6,max:10,rest:120,start:24,inc:2,chest:true,tip:"Per dumbbell. 3 sec zakken, pauze in de stretch."},
+    {id:"incline_db",block:"1",name:"Incline Dumbbell Press (30°)",sets:4,min:6,max:10,rest:120,start:26,inc:2,chest:true,tip:"Per dumbbell. 3 sec zakken, pauze in de stretch."},
     {id:"cable_fly",block:"2",name:"Cable Fly (op borsthoogte)",sets:2,min:10,max:15,rest:90,start:null,inc:2.5,chest:true,tip:"Gewicht per kant. Diep in de stretch. Kabels bezet? Flat DB fly."},
     {id:"pullups",block:"3",name:"Pull-ups (zwaar)",sets:4,min:6,max:8,rest:120,mode:"bw",tip:"Dicht bij je max. Gewicht = extra kg (0 = eigen gewicht). Onder 5 reps? Aanvullen met band."},
     {id:"squat",block:"4",name:"Back Squat",sets:3,min:5,max:6,rest:150,start:80,inc:2.5,rampTo:100,tip:"RPE 7, geen sets tot falen."},
@@ -176,8 +176,8 @@ const SCHEMA = {
   Wo:{label:"Woensdag",type:"Full body B",color:"#E0A458",
     note:"Bench eerst. Pull-ups zijn vandaag techniek: stop op de helft van je max. RDL op RPE 7.",exercises:[
     {id:"bench",block:"1",name:"Flat Barbell Bench Press",sets:4,min:5,max:8,rest:150,start:72.5,inc:2.5,chest:true,alias:["flat_press"],tip:"Schouderbladen naar achter en omlaag."},
-    {id:"dips",block:"2",name:"Dips",sets:3,min:6,max:8,rest:120,mode:"bw",chest:true,tip:"Gewicht = extra kg (0 = eigen gewicht). Aanvullen met negatives. Iets voorover leunen."},
-    {id:"pullups_easy",block:"3",name:"Pull-ups (makkelijk)",sets:3,min:3,max:4,rest:90,mode:"core",tip:"De helft van je max, strak uitgevoerd. Laatste set: 3 negatives van 5 sec."},
+    {id:"dips",block:"2",name:"Dips",sets:3,min:6,max:8,rest:120,mode:"bw",chest:true,tip:"Gewicht = extra kg. Haal je de 6 niet? Terug naar eigen gewicht. Iets voorover leunen."},
+    {id:"pullups_easy",block:"3",name:"Pull-ups (makkelijk)",sets:3,min:4,max:5,rest:90,mode:"core",tip:"De helft van je max, strak uitgevoerd. Laatste set: 3 negatives van 5 sec."},
     {id:"rdl_a",block:"4",name:"Romanian Deadlift",sets:3,min:6,max:10,rest:120,start:95,inc:2.5,rampTo:115,tip:"RPE 7, rug neutraal."},
     {id:"back_ext",block:"5",name:"45° Back Extension",sets:2,min:12,max:15,rest:60,start:0,inc:2.5,tip:"Gewicht = schijf tegen je borst (0 = zonder)."},
     {id:"hanging_leg",block:"6",name:"Hanging Leg Raise",sets:3,min:10,max:15,rest:60,mode:"core",tip:"Onderkant abs. Bekken omhoog kantelen, langzaam zakken."},
@@ -198,7 +198,7 @@ const SCHEMA = {
     {id:"woodchop",block:"6",name:"Cable Woodchop (hoog naar laag)",sets:2,min:10,max:15,rest:45,start:null,inc:2.5,repLabel:"p/kant",tip:"Zijkant abs. Draai vanuit je romp, niet vanuit je armen."},
     {id:"lateral_raise_c",block:"7a",name:"Lateral Raise",sets:3,min:12,max:15,rest:0,start:null,inc:1,ss:"A",tip:"7a t/m 7d achter elkaar, zelfde plek."},
     {id:"reverse_fly",block:"7b",name:"Rear Delt Fly",sets:3,min:12,max:15,rest:0,start:null,inc:1,ss:"A",tip:"Achterkant schouders."},
-    {id:"db_curl",block:"7c",name:"Dumbbell Curl",sets:3,min:12,max:15,rest:0,start:null,inc:1,ss:"A"},
+    {id:"db_curl",block:"7c",name:"Dumbbell Curl",sets:3,min:12,max:15,rest:0,start:12,inc:1,ss:"A"},
     {id:"skull_crusher",block:"7d",name:"DB Skull Crusher",sets:3,min:12,max:15,rest:60,start:null,inc:1,ss:"A"},
   ]},
   Za:{label:"Zaterdag",type:"Lange run",color:"#3E7FAA",run:true,
@@ -251,10 +251,10 @@ function macrosFor(date){return SCHEMA[dayOf(date)]?.run?MACROS_RUN:MACROS_LIFT}
 // Doelen eind maart 2027
 const GOALS=[
   {id:"bench",label:"Bench",w:80,r:8},
-  {id:"incline_db",label:"Incline DB",w:30,r:8},
-  {id:"squat",label:"Squat",w:100,r:6},
-  {id:"dips",label:"Dips eigen gewicht",bw:true,r:8},
-  {id:"pullups",label:"Pull-ups eigen gewicht",bw:true,r:8},
+  {id:"incline_db",label:"Incline DB",w:32,r:8},
+  {id:"squat",label:"Squat",w:110,r:6},
+  {id:"low_incline_db",label:"Low-incline DB",w:32,r:10},
+  {id:"pullups",label:"Pull-ups eigen gewicht",bw:true,r:10},
 ];
 
 // Tijdschatting: 5 min warming-up, ~45 sec per set (90 bij p/been), rust tussen sets, 1 min wisselen per oefening. Doel: 45 tot 60 min.
@@ -620,6 +620,8 @@ function toggleZ2(day,exId){
 
 // ── CHEST-VOLUME ─────────────────────────────────────────────────────────────
 function chestTarget(week){return 19} // A 4+2, B 4+3, C 4+2
+// Chest-oefeningen uit eerdere blokken, zodat oude weken eerlijk meetellen
+const OLD_CHEST=["incline_smith","pec_deck"];
 function chestSetsInWeek(ws){
   const we=addDays(ws,6);let n=0;
   for(const k of Object.keys(DB.sessions)){
@@ -627,7 +629,7 @@ function chestSetsInWeek(ws){
     if(s.date<ws||s.date>we)continue;
     for(const[id,sets]of Object.entries(s.sets||{})){
       const ex=EX[id]||Object.values(EX).find(e=>e.alias?.includes(id));
-      if(ex?.chest)n+=sets.filter(x=>x.done).length;
+      if(ex?.chest||OLD_CHEST.includes(id))n+=sets.filter(x=>x.done).length;
     }
   }
   return n;
