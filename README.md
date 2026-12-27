@@ -2,13 +2,13 @@
 
 Een mobiele, offline trainings- en voedingstracker als één los HTML-bestand. Geen build, geen framework, geen backend. Je opent `index.html` en alles draait lokaal in de browser, met je data opgeslagen op het apparaat zelf.
 
-Blok 2 (vanaf november 2026): recomp naar 95 kg shredded. 3x full body (max 60 min, max 3 sets per oefening, focus bovenkant borst, geen deadlifts) afgewisseld met 3 runs, zondag rust. Loopschema: 8 weken (intervallen di, rustig + strides do, lange run za), gebaseerd op de Runkeeper-export van 1 nov 2026, eindigend met een 5 km-test. Blok 2 start op 2 november 2026.
+Blok 3 (vanaf 28 december 2026): cut naar ~90 kg. 3x full body (rond een uur, extra sets voor chest, abs en schouders) afgewisseld met 3 runs, zondag rust. Loopschema: 8 weken op tijd (rustig di, intervallen do, lange run za).
 
 ## Inhoud van de repo
 
 | Bestand | App | Omschrijving |
 |---|---|---|
-| `index.html` | **Training** | Hoofd-app. Amber thema, 3x full body + 3 runs, progressie-coach, recomp-macro's (3.200 kcal per dag). |
+| `index.html` | **Training** | Hoofd-app. Amber thema, 3x full body + 3 runs, progressie-coach, cut-macro's (2.900 kcal, loopdag 3.100). |
 | `fit-app.html` | **Fit** | Losse tweede app. Roze thema, Pilates/Upper/Core/Hyrox/Billen en Benen. Eigen opslag en lagere macro's. |
 
 De twee apps staan los van elkaar: ze gebruiken een eigen opslagsleutel, dus hun data loopt niet door elkaar.
@@ -24,24 +24,24 @@ Geen installatie nodig.
 ## Functies
 
 ### Training
-- Chest en abs zijn focus: 12 chest-sets en 6 ab-sets per week, chest altijd als eerste oefening op A en C.
+- Chest, abs en schouders zijn focus: 19 chest-sets en 13 ab-sets per week, chest altijd als eerste oefening.
 - Dagtabs, opent op vandaag. Weeknummer van het blok en een tijdschatting per krachtsessie (doel 45 tot 60 min) bovenin.
-- **Progressie-coach per oefening:** double progression (alle sets op de bovenkant van de range → gewicht omhoog), opbouwfase voor squat en RDL (+5 kg/week tot 100 en 115 kg), fases voor dips en pull-ups (eigen gewicht → met gewicht bij 3 x 10). Het voorgestelde gewicht staat als placeholder in het veld; afvinken zonder invoer neemt het voorstel over.
+- **Progressie-coach per oefening:** double progression (alle sets op de bovenkant van de range → gewicht omhoog), opbouwfase voor squat en RDL (+5 kg/week tot 100 en 115 kg), fases voor dips en pull-ups (eigen gewicht → met gewicht als alle sets op 8 zitten). Het voorgestelde gewicht staat als placeholder in het veld; afvinken zonder invoer neemt het voorstel over.
 - Chest-oefeningen: 6 weken geen e1RM-progressie → seintje om een variatie te kiezen.
 - "Laatste keer" zoekt over alle dagen heen, dus historie blijft bewaard als een oefening van dag wisselt.
-- Max 3 sets per oefening, binnen het uur. Supersets alleen op dezelfde plek (drukke gym). Warming-up per krachtdag, chest-sets deze week.
+- 2 tot 4 sets per oefening, rond het uur. Supersets alleen op dezelfde plek (drukke gym). Warming-up per krachtdag, chest-sets deze week.
 - Deloadbanner elke 6 weken.
 - Runs: minuten, km, gemiddelde hartslag, automatisch tempo, de sessie van die week uit het 8-wekenschema (`RUN_PLAN`) en een waarschuwing als een rustige run boven HR 158 zat (max HR ~200). Plus het vinkje voor de zone 2-check.
 
 ### Dashboard
-- Gewicht: 7-daags gemiddelde met recomp-advies (stabiel tot +0,2 kg/week, anders +200 of -150 kcal). Doel 95 kg shredded. Eén meting per dag.
-- Doelen eind december: incline smith 70 x 8, squat 100 x 6, dips en pull-ups 3 x 10 met eigen gewicht.
+- Gewicht: 7-daags gemiddelde met cut-advies (0,3 tot 0,8 kg eraf per week, anders 150 kcal erbij of eraf). Doel ~90 kg. Eén meting per dag.
+- Doelen eind maart: bench 80 x 8, incline DB 30 x 8, squat 100 x 6, dips en pull-ups 3 x 8 met eigen gewicht.
 - Chest-volume per week (laatste 6 weken), zone 2-tempo-grafiek met de 7:00-lijn, laatste runs.
 - **Backup:** exporteer als JSON (deelmenu op iPhone) en importeer weer. Herinnering na 7 dagen zonder backup.
 - **Automatische backup:** koppel op het dashboard een privé GitHub-repo met een fine-grained token (alleen Contents: read/write op die ene repo). Elke wijziging wordt na 15 sec opgeslagen in `data/latest.json`, en elke week krijgt een eigen bestand `data/weeks/week-JJJJ-MM-DD.json`. Het token staat alleen lokaal op het apparaat (sleutel `gym_sync`) en gaat nooit mee in exports. Openbare repo's worden geweigerd.
 
 ### Voeding
-- Doel per dag: 3.200 kcal (P190 K420 V85), kalibreren op het weekgemiddelde gewicht.
+- Doel per dag: 2.900 kcal (P205 K335 V70), loopdag 3.100 kcal (P205 K380 V70).
 - Dagcijfer, waarbij eiwit en calorieën het zwaarst wegen.
 - Consistentie: gemiddelde afwijking van je calorie-doel over de laatste 7 gelogde dagen.
 
@@ -53,12 +53,12 @@ Geen installatie nodig.
 
 | Dag | Sessie |
 |---|---|
-| Ma | Full body A: incline smith press, squat, low-to-high cable fly, barbell row, RDL, lateral raise, incline curl + overhead triceps, hanging leg raise |
-| Di | Intervallen (800 m tot 2 km herhalingen) |
-| Wo | Full body B: Bulgarian split squat, staande shoulder press, pull-ups, low-incline DB press, back extension, reverse fly, calf raise, cable crunch |
-| Do | Rustig (HR < 150) + strides |
-| Vr | Full body C: dips, hack squat, pec deck, lat pulldown, leg curl, lateral raise, hammer curl + pushdown, ab wheel, seated calf raise |
-| Za | Lange run, vanaf week 3 met snel slot; week 8 een 5 km-test |
+| Ma | Full body A: incline DB press, cable fly, pull-ups zwaar, squat, ab wheel, lateral raise, calf raise |
+| Di | Rustige run |
+| Wo | Full body B: bench, dips, pull-ups makkelijk, RDL, back extension, hanging leg raise, knee raise met draai, lateral raise |
+| Do | Intervallen, 4 x 4 min |
+| Vr | Full body C: low-incline DB press, low-to-high fly, one-arm row, Bulgarian split squat, cable crunch, woodchop, schouders en armen |
+| Za | Lange run, van 45 naar 75 min |
 | Zo | Rust |
 
 ## Techniek
@@ -77,4 +77,4 @@ Alle data staat uitsluitend lokaal in de browser van het apparaat. Er gaat niets
 ## Aanpassen
 
 - Het schema staat bovenin het script in `SCHEMA`. Per oefening: `id`, `block`, `name`, `sets`, `min`/`max` (reprange), `rest`, `start` (startgewicht), `inc` (stap), optioneel `rampTo`, `mode` (`bw` of `core`), `chest`, `ss` (superset), `fromWeek`, `alias` (oude id's voor historie).
-- Macro's: `MACROS_LIFT` en `MACROS_RUN`. Doelgewicht: `GOAL_BW`. Blokstart: `PROGRAM_START`. Loopschema: `RUN_PLAN` (per week [di, do, za] met titel, uitleg en km). 12-wekendoelen: `GOALS`.
+- Macro's: `MACROS_LIFT` en `MACROS_RUN`. Doelgewicht: `GOAL_BW`. Blokstart: `PROGRAM_START`. Loopschema: `RUN_PLAN` (per week [intervallen, rustig, lang] met titel, uitleg en km). 12-wekendoelen: `GOALS`.

@@ -148,11 +148,11 @@
 
 <script>
 // ── PROGRAMMA ───────────────────────────────────────────────────────────────
-// Blok 2 start op maandag 2 nov 2026. Weeknummer stuurt het loopschema (8 weken) en deloads (week 6).
-const PROGRAM_START="2026-11-02";
-// Blok 2 (vanaf nov 2026): recomp naar 95 kg shredded. 3x full body < 60 min, max 3 sets per oefening.
-const GOAL_BW=95;           // recomp doel: 95 kg, echt shredded
-const BW_RATE=0.1;          // kg per week (recomp: gewicht stabiel tot licht stijgend)
+// Blok 3 start op maandag 28 dec 2026. Weeknummer stuurt het loopschema (8 weken) en deloads (week 6).
+const PROGRAM_START="2026-12-28";
+// Blok 3: cut naar ~90 kg. Chest, abs en schouders krijgen extra sets, de rest een stevige basis.
+const GOAL_BW=90;           // cutdoel, daarna rustig opbouwen
+const BW_RATE=-0.45;        // kg per week
 const STEPS_GOAL=8000;
 
 // Geen supersets over stations heen (drukke gym), alleen op dezelfde plek.
@@ -160,51 +160,49 @@ const STEPS_GOAL=8000;
 // inc = stap bij double progression, rampTo = opbouw met +5 kg/week tot dit gewicht (RPE 7)
 const SCHEMA = {
   Ma:{label:"Maandag",type:"Full body A",color:"#C8873A",
-    note:"Chest eerst, dan squat. Max 3 sets per oefening, laatste set 1 tot 2 reps in de tank. Squat op RPE 7 tot 8: je loopt morgen. Klaar binnen het uur.",exercises:[
-    {id:"incline_smith",block:"1",name:"Incline Smith Machine Press (30°)",sets:3,min:6,max:10,rest:120,start:null,inc:2.5,chest:true,tip:"Bank op ~30°, hoger gaat vooral in je schouders. Stang naar je bovenste borst, 2 tot 3 sec zakken."},
-    {id:"squat",block:"2",name:"Back Squat",sets:3,min:5,max:8,rest:135,start:80,inc:2.5,rampTo:100,tip:"RPE 7 tot 8, geen sets tot falen."},
-    {id:"cable_fly_low",block:"3",name:"Low-to-high Cable Fly",sets:2,min:12,max:15,rest:60,start:null,inc:2.5,chest:true,tip:"Gewicht per kant. Van laag naar hoog: bovenkant borst. Kabels bezet? Incline DB fly."},
-    {id:"barbell_row",block:"4",name:"Barbell Row",sets:3,min:8,max:12,rest:105,start:null,inc:2.5,tip:"Romp ~45°, stang naar je navel."},
-    {id:"rdl_a",block:"5",name:"Romanian Deadlift",sets:2,min:8,max:10,rest:120,start:95,inc:2.5,rampTo:115,tip:"RPE 7, rug neutraal."},
+    note:"Chest eerst, 1 tot 2 reps in de tank. Squat op RPE 7: je loopt morgen. Geen tijd meer? Laat de calf raises vallen.",exercises:[
+    {id:"incline_db",block:"1",name:"Incline Dumbbell Press (30°)",sets:4,min:6,max:10,rest:120,start:24,inc:2,chest:true,tip:"Per dumbbell. 3 sec zakken, pauze in de stretch."},
+    {id:"cable_fly",block:"2",name:"Cable Fly (op borsthoogte)",sets:2,min:10,max:15,rest:90,start:null,inc:2.5,chest:true,tip:"Gewicht per kant. Diep in de stretch. Kabels bezet? Flat DB fly."},
+    {id:"pullups",block:"3",name:"Pull-ups (zwaar)",sets:4,min:6,max:8,rest:120,mode:"bw",tip:"Dicht bij je max. Gewicht = extra kg (0 = eigen gewicht). Onder 5 reps? Aanvullen met band."},
+    {id:"squat",block:"4",name:"Back Squat",sets:3,min:5,max:6,rest:150,start:80,inc:2.5,rampTo:100,tip:"RPE 7, geen sets tot falen."},
+    {id:"ab_wheel",block:"5",name:"Ab Wheel Rollout",sets:3,min:8,max:12,rest:60,mode:"core",tip:"Hele buik. Rug niet laten doorzakken."},
     {id:"lateral_raise",block:"6",name:"Dumbbell Lateral Raise",sets:3,min:12,max:20,rest:60,start:10,inc:2},
-    {id:"incline_curl",block:"7a",name:"Incline DB Curl",sets:2,min:10,max:15,rest:0,start:null,inc:2,ss:"A",tip:"Per dumbbell. Zelfde bank en dumbbells als 7b."},
-    {id:"oh_tri_ext",block:"7b",name:"Overhead DB Triceps Extension",sets:2,min:10,max:15,rest:75,start:null,inc:2,ss:"A",tip:"Eén dumbbell met twee handen, diep in de stretch."},
-    {id:"hanging_leg",block:"8",name:"Hanging Leg Raise",sets:2,min:10,max:15,rest:60,mode:"core",tip:"Langzaam zakken, bekken naar voren kantelen. Te makkelijk? Dumbbell tussen je voeten."},
+    {id:"calf_raise",block:"7",name:"Single-leg DB Calf Raise",sets:3,min:10,max:15,rest:45,start:20,inc:2,tip:"Reps per been. Pauze onderin."},
   ]},
-  Di:{label:"Dinsdag",type:"Intervallen",color:"#5BA8D4",run:true,
-    note:"Je snelheidstraining. Gelijkmatig lopen: de laatste herhaling even snel als de eerste. Eerste herhaling te snel = de rest zakt in (zoals je 4x800 van 4 oktober).",exercises:[
-    {id:"run_easy",name:"Intervaltraining",runSlot:0},
+  Di:{label:"Dinsdag",type:"Rustige run",color:"#5BA8D4",run:true,
+    note:"Praattempo: hele zinnen kunnen zeggen. Last van knieën of schenen? Maak er 45 tot 60 min fiets of roeien van.",exercises:[
+    {id:"run_easy",name:"Rustige run",runSlot:1},
   ]},
   Wo:{label:"Woensdag",type:"Full body B",color:"#E0A458",
-    note:"Single-leg benen, staand drukken en rug. Geen deadlifts: hamstrings en bilspieren krijgen genoeg via RDL (A), back extension (B) en leg curl (C). Max 3 sets per oefening.",exercises:[
-    {id:"bss",block:"1",name:"Bulgarian Split Squat",sets:3,min:8,max:12,rest:90,start:null,inc:2,repLabel:"p/been",tip:"Per dumbbell, reps per been. Iets voorover leunen voor meer bilspier."},
-    {id:"ohp",block:"2",name:"Staande Barbell Shoulder Press",sets:3,min:6,max:10,rest:120,start:null,inc:2.5,tip:"Billen en buik aanspannen, geen holle rug."},
-    {id:"pullups",block:"3",name:"Pull-ups",sets:3,min:6,max:10,rest:120,mode:"bw",tip:"Gewicht = extra kg (0 = eigen gewicht). Onder 6 reps? Aanvullen met band."},
-    {id:"low_incline_db",block:"4",name:"Low-incline Dumbbell Press (15°)",sets:2,min:8,max:12,rest:90,start:26,inc:2,chest:true,tip:"Per dumbbell. Lagere hoek pakt je midden-borst."},
-    {id:"back_ext",block:"5",name:"45° Back Extension",sets:2,min:10,max:15,rest:60,start:0,inc:2.5,tip:"Gewicht = schijf tegen je borst (0 = zonder). Ronde rug-variant voor bilspieren en hamstrings."},
-    {id:"reverse_fly",block:"6",name:"Reverse Fly",sets:2,min:12,max:15,rest:60,start:null,inc:1,tip:"Kabel, machine of dumbbells. Achterkant schouders."},
-    {id:"standing_calf",block:"7",name:"Staande Calf Raise",sets:3,min:10,max:15,rest:45,start:null,inc:2.5,tip:"Pauze onderin, volledige range."},
-    {id:"cable_crunch",block:"8",name:"Cable Crunch",sets:2,min:10,max:15,rest:45,start:null,inc:2.5,tip:"Zwaar genoeg dat 15 reps echt pijn doet. Ribben naar je bekken, heupen stil."},
+    note:"Bench eerst. Pull-ups zijn vandaag techniek: stop op de helft van je max. RDL op RPE 7.",exercises:[
+    {id:"bench",block:"1",name:"Flat Barbell Bench Press",sets:4,min:5,max:8,rest:150,start:72.5,inc:2.5,chest:true,alias:["flat_press"],tip:"Schouderbladen naar achter en omlaag."},
+    {id:"dips",block:"2",name:"Dips",sets:3,min:6,max:8,rest:120,mode:"bw",chest:true,tip:"Gewicht = extra kg (0 = eigen gewicht). Aanvullen met negatives. Iets voorover leunen."},
+    {id:"pullups_easy",block:"3",name:"Pull-ups (makkelijk)",sets:3,min:3,max:4,rest:90,mode:"core",tip:"De helft van je max, strak uitgevoerd. Laatste set: 3 negatives van 5 sec."},
+    {id:"rdl_a",block:"4",name:"Romanian Deadlift",sets:3,min:6,max:10,rest:120,start:95,inc:2.5,rampTo:115,tip:"RPE 7, rug neutraal."},
+    {id:"back_ext",block:"5",name:"45° Back Extension",sets:2,min:12,max:15,rest:60,start:0,inc:2.5,tip:"Gewicht = schijf tegen je borst (0 = zonder)."},
+    {id:"hanging_leg",block:"6",name:"Hanging Leg Raise",sets:3,min:10,max:15,rest:60,mode:"core",tip:"Onderkant abs. Bekken omhoog kantelen, langzaam zakken."},
+    {id:"knee_raise_twist",block:"7",name:"Hanging Knee Raise met draai",sets:2,min:8,max:12,rest:45,mode:"core",repLabel:"p/kant",tip:"Zijkant abs. Zelfde plek als 6."},
+    {id:"lateral_raise",block:"8",name:"Dumbbell Lateral Raise",sets:3,min:12,max:20,rest:60,start:10,inc:2},
   ]},
-  Do:{label:"Donderdag",type:"Rustig + strides",color:"#4E97C4",run:true,
-    note:"Praattempo: hele zinnen kunnen zeggen, gemiddelde HR onder ~158 (zoals je run van 1 november: 7:08/km op HR 153). Daarna 6 strides: 20 sec versnellen tot ~90%, rustig teruglopen.",exercises:[
-    {id:"run_comfort",name:"Rustige run + strides",runSlot:1},
+  Do:{label:"Donderdag",type:"Intervallen",color:"#4E97C4",run:true,
+    note:"Stevig maar gelijkmatig (RPE 8): de laatste herhaling even snel als de eerste.",exercises:[
+    {id:"run_comfort",name:"Intervaltraining",runSlot:0},
   ]},
   Vr:{label:"Vrijdag",type:"Full body C",color:"#E07AA8",
-    note:"Chest eerst, dan machines en kabels: hypertrofie met weinig vermoeidheid. Hack squat niet tot falen, morgen je langste run. Max 3 sets per oefening.",exercises:[
-    {id:"dips",block:"1",name:"Dips",sets:3,min:8,max:12,rest:120,mode:"bw",chest:true,tip:"Gewicht = extra kg (0 = eigen gewicht). Iets voorover leunen voor meer borst."},
-    {id:"hack_squat",block:"2",name:"Hack Squat / Leg Press",sets:3,min:8,max:12,rest:120,start:null,inc:5,tip:"RPE 7 tot 8. Diep zakken, gecontroleerd."},
-    {id:"pec_deck",block:"3",name:"Pec Deck / Cable Fly",sets:2,min:12,max:15,rest:60,start:null,inc:2.5,chest:true,tip:"Pauze in de stretch, knijpen in het midden. Machine bezet? Cable fly op borsthoogte."},
-    {id:"lat_pulldown",block:"4",name:"Lat Pulldown",sets:3,min:10,max:12,rest:90,start:null,inc:2.5,tip:"Ellebogen naar je heupen, stretch bovenin."},
-    {id:"leg_curl",block:"5",name:"Leg Curl",sets:2,min:10,max:15,rest:60,start:null,inc:2.5,tip:"Liefst seated, langzaam terug."},
-    {id:"lateral_raise_c",block:"6",name:"Lateral Raise (kabel of DB)",sets:3,min:15,max:20,rest:60,start:null,inc:1},
-    {id:"hammer_curl",block:"7a",name:"Hammer Curl",sets:2,min:10,max:12,rest:0,start:null,inc:2,ss:"B",tip:"Pak je dumbbells mee naar de kabel, dan hoef je niet te verplaatsen."},
-    {id:"pushdown",block:"7b",name:"Triceps Pushdown",sets:2,min:10,max:12,rest:60,start:null,inc:2.5,ss:"B"},
-    {id:"ab_wheel",block:"8",name:"Ab Wheel Rollout",sets:2,min:8,max:15,rest:60,mode:"core",tip:"Vanaf je knieën, rug niet laten doorzakken. 15 makkelijk? Verder uitrollen of vanaf staand."},
-    {id:"seated_calf",block:"9",name:"Seated Calf Raise",sets:2,min:12,max:15,rest:45,start:null,inc:2.5},
+    note:"Chest eerst. Split squat op RPE 7: morgen je langste run. Geen tijd meer? Laat een setje armen vallen.",exercises:[
+    {id:"low_incline_db",block:"1",name:"Low-incline Dumbbell Press (15°)",sets:4,min:8,max:12,rest:120,start:26,inc:2,chest:true,tip:"Per dumbbell."},
+    {id:"cable_fly_low",block:"2",name:"Low-to-high Cable Fly",sets:2,min:12,max:15,rest:90,start:null,inc:2.5,chest:true,tip:"Gewicht per kant. Bovenkant borst. Kabels bezet? Incline DB fly."},
+    {id:"one_arm_row",block:"3",name:"One-arm Dumbbell Row",sets:3,min:8,max:12,rest:90,start:30,inc:2,tip:"Reps per arm."},
+    {id:"bss",block:"4",name:"Bulgarian Split Squat",sets:3,min:8,max:10,rest:60,start:null,inc:2,repLabel:"p/been",tip:"Per dumbbell, reps per been. RPE 7."},
+    {id:"cable_crunch",block:"5",name:"Cable Crunch",sets:3,min:10,max:15,rest:60,start:null,inc:2.5,tip:"Bovenkant abs. Ribben naar je bekken, heupen stil."},
+    {id:"woodchop",block:"6",name:"Cable Woodchop (hoog naar laag)",sets:2,min:10,max:15,rest:45,start:null,inc:2.5,repLabel:"p/kant",tip:"Zijkant abs. Draai vanuit je romp, niet vanuit je armen."},
+    {id:"lateral_raise_c",block:"7a",name:"Lateral Raise",sets:3,min:12,max:15,rest:0,start:null,inc:1,ss:"A",tip:"7a t/m 7d achter elkaar, zelfde plek."},
+    {id:"reverse_fly",block:"7b",name:"Rear Delt Fly",sets:3,min:12,max:15,rest:0,start:null,inc:1,ss:"A",tip:"Achterkant schouders."},
+    {id:"db_curl",block:"7c",name:"Dumbbell Curl",sets:3,min:12,max:15,rest:0,start:null,inc:1,ss:"A"},
+    {id:"skull_crusher",block:"7d",name:"DB Skull Crusher",sets:3,min:12,max:15,rest:60,start:null,inc:1,ss:"A"},
   ]},
   Za:{label:"Zaterdag",type:"Lange run",color:"#3E7FAA",run:true,
-    note:"Praattempo, gemiddelde HR onder ~158. Mag aan het eind wat oplopen. Vanaf week 3 een sneller slot. Eet vooraf 30 tot 60 g koolhydraten.",exercises:[
+    note:"Praattempo, gemiddelde HR onder ~158. Eet vooraf altijd iets.",exercises:[
     {id:"run_long",name:"Lange duurloop",runSlot:2},
   ]},
   Zo:{label:"Zondag",type:"Rust",color:"#555",exercises:[]}
@@ -212,52 +210,51 @@ const SCHEMA = {
 const DAYS=["Ma","Di","Wo","Do","Vr","Za","Zo"];
 const MOBILITY=["90/90 hip switches, 6 per kant","Deep goblet squat hold, 30 sec","Couch stretch, 30 sec per kant","Cat-cow + bird dog, 8 reps","2 opbouwsets op oefening 1"];
 
-// Loopschema 8 weken, gebaseerd op Runkeeper-data t/m 30 okt 2026.
-// Startniveau: intervallen ~5:10 tot 5:25/km, rustig ~7:00 tot 7:15 bij HR ~153 (1 nov), max HR ~200.
-// Doel na 8 weken: 5 km-test, richting je oude niveau (22:00 in dec 2025).
-// Per week: [Di, Do, Za] = {t: titel, d: uitleg, km: geschatte totale afstand}
+// Loopschema 8 weken op tijd. Week 6 is lichter (deload).
+// Per week: [intervallen (Do), rustig (Di), lang (Za)] = {t: titel, d: uitleg, km: geschatte afstand}
 const RUN_PLAN=[
-  /*1*/[{t:"6 x 800 m @ 5:10",d:"1 km inlopen, 6 x 800 m op 5:10/km, 90 sec dribbel/wandel ertussen, 1 km uitlopen.",km:7.5},
-        {t:"5 km rustig + 6 strides",d:"praattempo, HR onder ~158. Daarna 6 x 20 sec versnellen.",km:5.5},
-        {t:"9 km rustig",d:"Praattempo, gemiddelde HR onder ~158. Te hoog? Iets inhouden, niet wandelen.",km:9}],
-  /*2*/[{t:"6 x 800 m @ 5:05",d:"1 km inlopen, 6 x 800 m op 5:05/km, 90 sec rust, 1 km uitlopen.",km:7.5},
-        {t:"5 km rustig + 6 strides",d:"praattempo, HR onder ~158.",km:5.5},
-        {t:"10 km rustig",d:"praattempo, HR onder ~158.",km:10}],
-  /*3*/[{t:"5 x 1 km @ 5:05",d:"1 km inlopen, 5 x 1 km op 5:05/km, 2 min dribbel, 1 km uitlopen.",km:8},
-        {t:"6 km rustig + 6 strides",d:"praattempo, HR onder ~158.",km:6.5},
-        {t:"10 km, laatste 2 km @ 6:00",d:"8 km rustig, dan 2 km stevig op ~6:00/km.",km:10}],
-  /*4*/[{t:"4 x 1 km @ 5:00",d:"Lichtere week. 1 km inlopen, 4 x 1 km op 5:00/km, 2 min dribbel, 1 km uitlopen.",km:7},
-        {t:"5 km rustig + 6 strides",d:"praattempo, HR onder ~158.",km:5.5},
-        {t:"8 km rustig",d:"Lichtere week, praattempo, HR onder ~158.",km:8}],
-  /*5*/[{t:"4 x 1600 m @ 5:10",d:"1 km inlopen, 4 x 1600 m op 5:10/km, 2:30 dribbel, 1 km uitlopen.",km:9},
-        {t:"6 km rustig + 6 strides",d:"praattempo, HR onder ~158.",km:6.5},
-        {t:"11 km, laatste 3 km @ 5:45",d:"8 km rustig, dan 3 km op ~5:45/km.",km:11}],
-  /*6*/[{t:"5 x 800 m @ 5:00",d:"Deloadweek. 1 km inlopen, 5 x 800 m op 5:00/km, 2 min rust, 1 km uitlopen.",km:6.5},
-        {t:"5 km rustig",d:"Deloadweek, geen strides.",km:5},
-        {t:"8 km rustig",d:"Deloadweek, praattempo, HR onder ~158.",km:8}],
-  /*7*/[{t:"3 x 2 km @ 5:10",d:"1 km inlopen, 3 x 2 km op 5:10/km, 3 min dribbel, 1 km uitlopen.",km:9},
-        {t:"6 km rustig + 6 strides",d:"praattempo, HR onder ~158.",km:6.5},
-        {t:"11 km, laatste 3 km @ 5:40",d:"8 km rustig, dan 3 km op ~5:40/km.",km:11}],
-  /*8*/[{t:"6 x 400 m @ 4:45",d:"Scherp blijven, niet moe worden. 1 km inlopen, 6 x 400 m op 4:45/km, 90 sec rust, 1 km uitlopen.",km:5.5},
-        {t:"4 km rustig + 4 strides",d:"Kort en fris voor de test.",km:4.5},
-        {t:"5 km-test",d:"2 km inlopen + 4 strides, dan 5 km zo snel als je gelijkmatig volhoudt. Start op ~5:15/km, laatste km alles. Stuur me je tijd, dan zet ik de volgende 8 weken klaar.",km:8}],
+  /*1*/[{t:"4 x 4 min stevig",d:"10 min inlopen, 4 x 4 min op RPE 8, 3 min rustig ertussen, uitlopen.",km:6.5},
+        {t:"30 min rustig",d:"Praattempo, HR onder ~158.",km:4.0},
+        {t:"45 min rustig",d:"Praattempo, HR onder ~158. Te hoog? Tempo eruit.",km:6.5}],
+  /*2*/[{t:"4 x 4 min stevig",d:"10 min inlopen, 4 x 4 min op RPE 8, 3 min rustig ertussen, uitlopen.",km:6.5},
+        {t:"30 min rustig",d:"Praattempo, HR onder ~158.",km:4.0},
+        {t:"50 min rustig",d:"Praattempo, HR onder ~158. Te hoog? Tempo eruit.",km:7.0}],
+  /*3*/[{t:"4 x 4 min stevig",d:"10 min inlopen, 4 x 4 min op RPE 8, 3 min rustig ertussen, uitlopen.",km:6.5},
+        {t:"35 min rustig",d:"Praattempo, HR onder ~158.",km:5.0},
+        {t:"55 min rustig",d:"Praattempo, HR onder ~158. Te hoog? Tempo eruit.",km:7.5}],
+  /*4*/[{t:"4 x 4 min stevig",d:"10 min inlopen, 4 x 4 min op RPE 8, 3 min rustig ertussen, uitlopen.",km:6.5},
+        {t:"35 min rustig",d:"Praattempo, HR onder ~158.",km:5.0},
+        {t:"60 min rustig",d:"Praattempo, HR onder ~158. Te hoog? Tempo eruit.",km:8.5}],
+  /*5*/[{t:"4 x 4 min stevig",d:"10 min inlopen, 4 x 4 min op RPE 8, 3 min rustig ertussen, uitlopen.",km:6.5},
+        {t:"40 min rustig",d:"Praattempo, HR onder ~158.",km:5.5},
+        {t:"65 min rustig",d:"Praattempo, HR onder ~158. Te hoog? Tempo eruit.",km:9.0}],
+  /*6*/[{t:"3 x 4 min stevig",d:"Deloadweek. 10 min inlopen, 3 x 4 min op RPE 8, 3 min rustig ertussen, uitlopen.",km:5.0},
+        {t:"30 min rustig",d:"Deloadweek. Praattempo, HR onder ~158.",km:4.0},
+        {t:"50 min rustig",d:"Deloadweek. Praattempo, HR onder ~158. Te hoog? Tempo eruit.",km:7.0}],
+  /*7*/[{t:"4 x 4 min stevig",d:"10 min inlopen, 4 x 4 min op RPE 8, 3 min rustig ertussen, uitlopen.",km:6.5},
+        {t:"40 min rustig",d:"Praattempo, HR onder ~158.",km:5.5},
+        {t:"70 min rustig",d:"Praattempo, HR onder ~158. Te hoog? Tempo eruit.",km:10.0}],
+  /*8*/[{t:"4 x 4 min stevig",d:"10 min inlopen, 4 x 4 min op RPE 8, 3 min rustig ertussen, uitlopen.",km:6.5},
+        {t:"40 min rustig",d:"Praattempo, HR onder ~158.",km:5.5},
+        {t:"75 min rustig",d:"Praattempo, HR onder ~158. Te hoog? Tempo eruit.",km:10.5}],
 ];
 const RUN_TYPES=["interval","easy","long"];
 const EASY_HR_CAP=158;      // max HR ~200: rustig = praattempo, tot ~158 gemiddeld
 const Z2_HR_CAP=150;
 const Z2_PACE_GOAL=7.0, Z2_PACE_GOAL2=6.5;
 
-// Macro's: recomp rond onderhoud, elke dag gelijk. Kalibreren op het 7-daags gewichtsgemiddelde.
-const MACROS_LIFT={kcal:3200,protein:190,carbs:420,fat:85};
-const MACROS_RUN ={kcal:3200,protein:190,carbs:420,fat:85};
+// Macro's: cut. Loopdagen iets meer koolhydraten. Bijsturen op het 7-daags gewichtsgemiddelde.
+const MACROS_LIFT={kcal:2900,protein:205,carbs:335,fat:70};
+const MACROS_RUN ={kcal:3100,protein:205,carbs:380,fat:70};
 function macrosFor(date){return SCHEMA[dayOf(date)]?.run?MACROS_RUN:MACROS_LIFT}
 
-// 12-wekendoelen (eind dec 2026)
+// Doelen eind maart 2027
 const GOALS=[
-  {id:"incline_smith",label:"Incline Smith",w:70,r:8},
+  {id:"bench",label:"Bench",w:80,r:8},
+  {id:"incline_db",label:"Incline DB",w:30,r:8},
   {id:"squat",label:"Squat",w:100,r:6},
-  {id:"dips",label:"Dips eigen gewicht",bw:true,r:10},
-  {id:"pullups",label:"Pull-ups eigen gewicht",bw:true,r:10},
+  {id:"dips",label:"Dips eigen gewicht",bw:true,r:8},
+  {id:"pullups",label:"Pull-ups eigen gewicht",bw:true,r:8},
 ];
 
 // Tijdschatting: 5 min warming-up, ~45 sec per set (90 bij p/been), rust tussen sets, 1 min wisselen per oefening. Doel: 45 tot 60 min.
@@ -530,7 +527,7 @@ function renderTraining(){
     const isDone=!!r.done;
     const plan=runPlan(ex.runSlot,week);
     const hrWarn=ex.runSlot!==0&&parseInt(r.hr)>EASY_HR_CAP?`<div class="feedback-box warn">Gemiddelde hartslag ${r.hr}: te hard voor een rustige run. Volgende keer langzamer, ook als het tempo dan rond 7:30 zit. Rustig = sneller herstel = betere intervallen.</div>`:(ex.runSlot!==0&&parseInt(r.hr)>0?`<div class="feedback-box good">Mooi rustig gehouden.</div>`:"");
-    const beyond=week>RUN_PLAN.length?`<div class="banner">De 8 weken zitten erop. Stuur je 5 km-tijd en nieuwe Runkeeper-export, dan zet ik het volgende blok klaar.</div>`:"";
+    const beyond=week>RUN_PLAN.length?`<div class="banner">De 8 weken zitten erop. Tijd voor het volgende blok.</div>`:"";
     exHtml=`<div class="card" style="border-left:3px solid ${day.color}">
       <div style="font-size:10px;font-weight:800;color:${day.color};letter-spacing:.08em;margin-bottom:5px">🏃 RUN · WEEK ${week}</div>
       <div class="ex-name">${ex.name}</div>
@@ -622,7 +619,7 @@ function toggleZ2(day,exId){
 }
 
 // ── CHEST-VOLUME ─────────────────────────────────────────────────────────────
-function chestTarget(week){return 12} // incline smith 3 + cable fly 2 + low-incline DB 2 + dips 3 + pec deck 2
+function chestTarget(week){return 19} // A 4+2, B 4+3, C 4+2
 function chestSetsInWeek(ws){
   const we=addDays(ws,6);let n=0;
   for(const k of Object.keys(DB.sessions)){
@@ -647,13 +644,13 @@ function bwStatus(){
   const prev=bwAvg(addDays(t,-13),addDays(t,-7));
   const first=DB.bodyweight[0]?.date;
   if(cur==null)return{cur:null};
-  if(prev==null||!first||daysBetween(first,t)<13)return{cur,msg:"Weeg elke ochtend. Na 2 weken zie je hier of je gewicht stabiel blijft (recomp: 0 tot +0,2 kg per week).",cls:""};
+  if(prev==null||!first||daysBetween(first,t)<13)return{cur,msg:"Weeg elke ochtend. Na 2 weken zie je hier of je op tempo ligt (cut: 0,3 tot 0,8 kg eraf per week).",cls:""};
   const rate=cur-prev;
   const sign=rate>=0?"+":"";
   let msg,cls;
-  if(rate<-0.2){msg=`Weekgemiddelde ${sign}${nl(rate,2)} kg. Je valt af, dan word je platter: eet +200 kcal per dag.`;cls="warn"}
-  else if(rate>0.3){msg=`Weekgemiddelde ${sign}${nl(rate,2)} kg. Te snel omhoog: eet −150 kcal per dag.`;cls="warn"}
-  else{msg=`Weekgemiddelde ${sign}${nl(rate,2)} kg. Op koers voor de recomp, zo laten. Check ook de spiegel elke 4 weken.`;cls="good"}
+  if(rate<-0.8){msg=`Weekgemiddelde ${sign}${nl(rate,2)} kg. Te snel, dat kost spier: eet +150 kcal per dag. (Eerste 2 weken is het vooral vocht.)`;cls="warn"}
+  else if(rate>-0.3){msg=`Weekgemiddelde ${sign}${nl(rate,2)} kg. Te langzaam: check eerst of je alles logt, dan −150 kcal per dag.`;cls="warn"}
+  else{msg=`Weekgemiddelde ${sign}${nl(rate,2)} kg. Op koers voor de cut, zo laten. Elke 4 weken foto's.`;cls="good"}
   return{cur,rate,msg,cls};
 }
 
@@ -711,7 +708,7 @@ function renderDashboard(){
   return`<div class="page-header"><div class="page-title">Dashboard</div><div class="page-sub">Week ${week} · ${fmtDate(t)}</div></div>
   <div class="stat-grid">
     <div class="stat-card"><div class="stat-val">${bw.cur?nl(bw.cur):"–"}<span style="font-size:14px"> kg</span></div><div class="stat-label">Gem. 7 dagen${latest?` · laatste ${nl(latest.weight)}`:""}</div></div>
-    <div class="stat-card"><div class="stat-val" style="color:#C8873A">${GOAL_BW} kg</div><div class="stat-label">${etaWeeks!=null?`Doel: 95 kg shredded · nog ${nl(Math.max(0,GOAL_BW-bw.cur))} kg`:"Doel: 95 kg shredded"}</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:#C8873A">${GOAL_BW} kg</div><div class="stat-label">${etaWeeks!=null?`Cutdoel · nog ${nl(Math.max(0,bw.cur-GOAL_BW))} kg`:"Cutdoel"}</div></div>
     <div class="stat-card"><div class="stat-val" style="color:#E07AA8">${chest}<span style="font-size:14px;color:#666"> / ${chestTarget(week)}</span></div><div class="stat-label">Chest-sets deze week</div></div>
     <div class="stat-card"><div class="stat-val" style="color:#5BA8D4">${nl(runKm)}<span style="font-size:14px;color:#666"> / ${nl(runPlanKm(week))} km</span></div><div class="stat-label">Gelopen deze week (${runsWeek.length}/3 · ${Math.round(runMin)} min)</div></div>
   </div>
@@ -724,11 +721,11 @@ function renderDashboard(){
   ${bw.msg?`<div class="feedback-box ${bw.cls}" style="margin-bottom:12px">${bw.msg}</div>`:""}
   ${bwHistory.length>1?`<div class="card">${miniChart(bwHistory,"#C8873A",{fmt:v=>nl(v)+" kg"})}</div>`:""}
 
-  <div class="section-title">Doelen eind december</div>
+  <div class="section-title">Doelen eind maart</div>
   <div class="card">${goalsHtml}</div>
 
   <div class="section-title">Chest-volume per week</div>
-  <div class="card"><div class="week-bars">${chestBars}</div><div class="ex-meta" style="margin-top:8px">Doel: ${chestTarget(week)} directe chest-sets per week, nadruk op de bovenkant.</div></div>
+  <div class="card"><div class="week-bars">${chestBars}</div><div class="ex-meta" style="margin-top:8px">Doel: ${chestTarget(week)} directe chest-sets per week.</div></div>
 
   <div class="section-title">Zone 2-tempo</div>
   <div class="card">${z2Html}${z2Last?`<div class="ex-meta" style="margin-top:6px">Laatste: ${fmtPace(z2Last.value)} /km. Doel 1: onder 7:00, doel 2: rond 6:30.</div>`:""}</div>
