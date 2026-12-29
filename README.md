@@ -57,7 +57,7 @@ Geen installatie nodig.
 | Di | Rustige run |
 | Wo | Full body B: bench, dips, pull-ups makkelijk, RDL, back extension, hanging leg raise, knee raise met draai, lateral raise |
 | Do | Intervallen, 4 x 4 min |
-| Vr | Full body C: low-incline DB press, low-to-high fly, one-arm row, Bulgarian split squat, cable crunch, woodchop, schouders en armen |
+| Vr | Full body C: low-incline DB press, low-to-high fly, barbell row om en om met staande shoulder press, Bulgarian split squat, cable crunch, woodchop, schouders en armen |
 | Za | Lange run, van 45 naar 75 min |
 | Zo | Rust |
 
