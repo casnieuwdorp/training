@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="75">
+<meta name="theme-color" content="#FFBDD6">
+<title>75 dagen Manon</title>
+<meta name="claude:search" content="Persoonlijke 75 dagen challenge om elke dag vijf punten af te vinken. Elk vinkje kleurt een blaadje van een bloem, elke dag is een bloem in een veld van 75, met een gele jokerdag. Habit tracker, 75 Hard.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFBDD6;--ink:#0F4530;--soft:#76284B;--leaf:#FFD9E7;--stem:#EC86AD;--now:#B0105A;--light:#FFF1F6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);color-scheme:light}
+body{color:var(--ink);font:400 17px/1.4 'Bricolage Grotesque',system-ui,sans-serif;max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 32px)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--now);outline-offset:2px;border-radius:10px}
+header{display:flex;align-items:center;justify-content:space-between}
+.title{text-align:center}
+h1{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.date{color:var(--soft);margin-top:6px;font-size:16px}
+.nav{width:48px;height:48px;display:grid;place-items:center}
+.nav:disabled{opacity:.25}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#big{display:block;width:min(68vw,270px,36vh);margin:12px auto 4px;overflow:visible}
+#big .petal{transition:fill .25s}
+#big.bloom .head{animation:bloom .9s cubic-bezier(.2,1.3,.4,1)}
+@keyframes bloom{0%{transform:scale(.8) rotate(-72deg)}100%{transform:none}}
+.empty{fill:var(--leaf);stroke:var(--stem);stroke-width:1.5}
+#msg{text-align:center;min-height:48px;display:grid;place-items:center;font-weight:600;text-wrap:balance}
+.task{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;text-align:left;border-bottom:1px solid var(--stem);font-size:19px;font-weight:600}
+.task:last-child{border-bottom:0}
+.task svg{width:34px;height:38px;flex:none}
+.task .tick{fill:none;stroke:#0A2E20;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.task[aria-checked=true] .tick{opacity:1}
+.task:active svg{transform:scale(.88)}
+.task:disabled{cursor:default;opacity:.65}
+h2{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:36px}
+#stats{color:var(--soft);margin:4px 0 16px}
+#stats b{color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 2px;text-align:center}
+.wd{font-size:13px;color:var(--soft);padding-bottom:4px}
+.day{display:flex;flex-direction:column;align-items:center;padding:4px 0;border-radius:12px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.day svg{width:100%;max-width:42px;aspect-ratio:1}
+.day.sel{background:var(--light);color:var(--ink);font-weight:800}
+.day.now{color:var(--now);font-weight:800}
+.day.future svg{opacity:.5}
+.day.joker svg{opacity:1}
+footer{margin-top:28px;display:flex;justify-content:center;gap:12px}
+.link{min-height:44px;padding:0 10px;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+dialog{margin:auto;width:min(90vw,400px);border:0;border-radius:20px;padding:22px;background:var(--light);color:var(--ink)}
+dialog::backdrop{background:#4a1630b3}
+dialog h3{font-size:22px;font-weight:800;margin-bottom:6px}
+textarea{width:100%;height:92px;margin:14px 0 6px;padding:10px;font:16px/1.4 ui-monospace,monospace;border:2px solid var(--stem);border-radius:10px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:10px;margin-top:10px}
+.row button{flex:1;min-height:48px;border-radius:12px;font-weight:600}
+.main{background:var(--ink);color:var(--light)}
+#err{min-height:22px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button class="nav" id="prev" aria-label="Vorige dag"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="title"><h1 id="dag"></h1><p class="date" id="date"></p></div>
+  <button class="nav" id="next" aria-label="Volgende dag"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</header>
+<svg id="big" viewBox="-92 -92 184 184" role="img"></svg>
+<p id="msg" aria-live="polite"></p>
+<div id="tasks"></div>
+<h2>Jouw bloemenveld</h2>
+<p id="stats"></p>
+<div class="grid" id="grid"></div>
+<footer><button class="link" id="backup">Backup</button><button class="link" id="today">Naar vandaag</button></footer>
+
+<dialog id="dlg" aria-labelledby="dlgt">
+  <h3 id="dlgt">Backup</h3>
+  <p>Kopieer deze code en bewaar 'm in je notities. Nieuwe telefoon? Plak 'm hier en kies terugzetten.</p>
+  <textarea id="code" aria-label="Backupcode" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+  <p id="err" role="status"></p>
+  <div class="row"><button class="main" id="copy">Kopieer</button><button id="restore">Terugzetten</button><button id="close">Sluiten</button></div>
+</dialog>
+
+<script>
+/* Instellingen */
+const START = [2027, 0, 1];          // 1 januari 2027
+const DAYS = 75;
+const JOKER = 29;                    // dag 29 = 29 januari
+const TASKS = [
+  ['45 minuten sporten',        '#F2402F'],
+  ['10 pagina\'s lezen',        '#FF8A1F'],
+  ['Geen junkfood of suiker',   '#E3297D'],
+  ['Geen alcohol',              '#9568F0'],
+  ['Minimaal 7 uur slaap',      '#3E9EF0']
+];
+const KEY = 'manon75_v1', FULL = 31;
+
+const $ = id => document.getElementById(id);
+const PETAL = 'M0 0C-14-14-38-38-32-66C-27-90 27-90 32-66C38-38 14-14 0 0Z';
+const dateOf = n => new Date(START[0], START[1], START[2] + n - 1);
+const utc = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+const todayNr = () => Math.round((utc(new Date()) - Date.UTC(...START)) / 864e5) + 1;
+const clamp = n => Math.min(DAYS, Math.max(1, n));
+
+const valid = a => Array.isArray(a) && a.length === DAYS && a.every(v => Number.isInteger(v) && v >= 0 && v <= FULL);
+let data = Array(DAYS).fill(0);
+function load() { data = Array(DAYS).fill(0); try { const s = JSON.parse(localStorage.getItem(KEY)); if (valid(s)) data = s; } catch (e) {} }
+load();
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
+  catch (e) { return false; }
+}
+
+let now = todayNr(), sel = clamp(now);
+const count = v => TASKS.filter((_, i) => v >> i & 1).length;
+const isDone = n => data[n - 1] === FULL || (n === JOKER && n <= now);
+
+function flower(n, big) {
+  const v = data[n - 1], joker = n === JOKER, done = v === FULL;
+  const petals = TASKS.map((t, i) => {
+    const on = v >> i & 1;
+    const fill = on ? `fill="${t[1]}"` : joker ? 'fill="#FFD23F"' : 'class="empty"';
+    return `<g transform="rotate(${i * 72})"><path ${fill} d="${PETAL}"/></g>`;
+  }).join('');
+  const heart = joker ? '#0F4530' : done ? '#FFD23F' : '#FFBDD6';
+  const ink = joker ? '#FFF1F6' : '#0F4530';
+  const label = big ? `<text y="8" text-anchor="middle" font-size="23" font-weight="800" fill="${ink}">${joker && !v ? 'J' : count(v)}</text>` : '';
+  return `<g class="head">${petals}<circle r="${big ? 23 : 20}" fill="${heart}"/>${label}</g>`;
+}
+
+function message() {
+  const v = data[sel - 1], c = count(v);
+  if (now < 1) { const d = 1 - now; return (d === 1 ? 'Morgen begin je!' : `Nog ${d} dagen, dan begin je.`) + ' Oefenen mag alvast.'; }
+  if (sel === JOKER) return v === FULL ? 'Joker én alles gedaan. Baas.' : 'Jokerdag! Vandaag mag alles, deze dag telt gewoon mee.';
+  if (v === FULL) return sel === DAYS ? 'Dag 75 staat in bloei. Je hebt het gedaan!' : `Dag ${sel} staat in bloei.`;
+  if (sel < now) return c ? `${c} van de 5 gehaald. Vergeten af te vinken? Dat kan nog.` : 'Vergeten af te vinken? Dat kan nog.';
+  return ['Vijf blaadjes te gaan.', 'Eerste blaadje is binnen.', 'Lekker, nog drie.', 'Over de helft, nog twee.', 'Nog eentje!'][c];
+}
+
+function render() {
+  const oefen = now < 1, locked = sel > now && !oefen;   // voor de start mag je oefenen, dat wordt niet bewaard
+  $('dag').textContent = 'Dag ' + sel;
+  $('date').textContent = dateOf(sel).toLocaleDateString('nl-NL', {weekday: 'long', day: 'numeric', month: 'long'});
+  $('prev').disabled = sel <= 1;
+  $('next').disabled = sel >= clamp(now);
+  $('big').innerHTML = flower(sel, true);
+  $('big').setAttribute('aria-label', `${count(data[sel - 1])} van de 5 gedaan`);
+  $('msg').textContent = message();
+  [...$('tasks').children].forEach((b, i) => {
+    const on = !!(data[sel - 1] >> i & 1);
+    b.setAttribute('aria-checked', on);
+    b.disabled = locked;
+    const p = b.querySelector('.p');
+    p.setAttribute('class', on ? 'p' : 'p empty');
+    p.style.fill = on ? TASKS[i][1] : '';
+  });
+
+  let full = 0, streak = 0;
+  for (let n = 1; n <= DAYS; n++) if (isDone(n)) full++;
+  let n = Math.min(now, DAYS);
+  if (n === now && n >= 1 && !isDone(n)) n--;      // vandaag mag nog open staan
+  for (; n >= 1 && isDone(n); n--) streak++;
+  const left = Math.max(0, DAYS - Math.max(0, now - 1));
+  $('stats').innerHTML = `<b>${full}</b> in bloei, <b>${streak}</b> op rij, nog <b>${left}</b> ${left === 1 ? 'dag' : 'dagen'}`;
+
+  const offset = (dateOf(1).getDay() + 6) % 7;
+  let h = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'].map(d => `<span class="wd">${d}</span>`).join('') + '<span></span>'.repeat(offset);
+  for (let k = 1; k <= DAYS; k++) {
+    const cls = ['day', k === sel && 'sel', k === now && 'now', k > now && 'future', k === JOKER && 'joker'].filter(Boolean).join(' ');
+    const l = `Dag ${k}, ${k === JOKER ? 'joker, ' : ''}${count(data[k - 1])} van de 5`;
+    h += `<button class="${cls}" data-n="${k}" aria-label="${l}" ${k > now ? 'disabled' : ''}><svg viewBox="-92 -92 184 184" aria-hidden="true">${flower(k)}</svg>${k}</button>`;
+  }
+  $('grid').innerHTML = h;
+  $('today').hidden = sel === clamp(now);
+  $('backup').hidden = oefen;
+}
+
+$('tasks').innerHTML = TASKS.map((t, i) => `<button class="task" role="checkbox" data-i="${i}"><svg viewBox="-40 -88 80 92" aria-hidden="true"><path class="p" d="${PETAL}"/><path class="tick" d="M-15-54l11 12 20-23"/></svg>${t[0]}</button>`).join('');
+$('tasks').onclick = e => {
+  const b = e.target.closest('.task'); if (!b || (sel > now && now >= 1)) return;
+  const old = data[sel - 1];
+  data[sel - 1] ^= 1 << b.dataset.i;
+  const ok = now < 1 || save();
+  if (!ok) data[sel - 1] = old;
+  render();
+  if (!ok) { $('msg').textContent = 'Opslaan lukt niet. Staat privémodus aan?'; return; }
+  if (data[sel - 1] === FULL) { $('big').classList.remove('bloom'); void $('big').getBoundingClientRect(); $('big').classList.add('bloom'); }
+};
+function go(n, top) { sel = n; $('big').classList.remove('bloom'); render(); if (top) scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
+$('prev').onclick = () => go(sel - 1);
+$('next').onclick = () => go(sel + 1);
+$('today').onclick = () => go(clamp(now), true);
+$('grid').onclick = e => { const b = e.target.closest('.day'); if (b) go(+b.dataset.n, true); };
+
+/* Nieuwe dag terwijl de app open bleef staan */
+function tick() { const t = todayNr(); if (t !== now) { const wasToday = sel === clamp(now); if (now < 1) load(); now = t; if (wasToday) sel = clamp(now); render(); } }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+setInterval(tick, 30000);
+
+/* Backup: één teken per dag */
+const encode = () => 'M75-' + data.map(v => v.toString(32)).join('');
+$('backup').onclick = () => { $('code').value = encode(); $('err').textContent = ''; sure(false); $('dlg').showModal(); };
+$('close').onclick = () => $('dlg').close();
+$('copy').onclick = async () => {
+  $('code').value = encode();
+  try { await navigator.clipboard.writeText($('code').value); $('err').textContent = 'Gekopieerd.'; }
+  catch (e) { $('code').select(); $('err').textContent = 'Kopieer de geselecteerde code zelf even.'; }
+};
+let zeker = false;
+function sure(v) { zeker = v; $('restore').textContent = v ? 'Ja, vervang' : 'Terugzetten'; }
+$('code').oninput = () => sure(false);
+$('restore').onclick = () => {
+  const m = $('code').value.replace(/\s/g, '').match(/^M75-([0-9a-v]{75})$/i);
+  if (!m) { sure(false); $('err').textContent = 'Deze code klopt niet. Plak de hele code, vanaf M75.'; return; }
+  if (!zeker) { sure(true); $('err').textContent = 'Dit vervangt alles wat nu is afgevinkt. Zeker weten?'; return; }
+  const old = data; data = [...m[1]].map(c => parseInt(c, 32));
+  if (!save()) { data = old; sure(false); $('err').textContent = 'Opslaan lukt niet op deze telefoon.'; return; }
+  render(); $('dlg').close();
+};
+
+render();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
