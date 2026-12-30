@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="75 Hard">
+<meta name="theme-color" content="#0e0e0e">
+<title>75 Hard</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e0e;--card:#181715;--line:#2b2925;--text:#f3f0ea;--soft:#a39d92;--amber:#C8873A;--hot:#F0B060}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);color-scheme:dark}
+body{color:var(--text);font:400 16px/1.4 'DM Sans',system-ui,sans-serif;max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 32px);font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between}
+.title{text-align:center}
+h1{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.date{color:var(--soft);font-size:15px;margin-top:2px}
+.nav{width:48px;height:48px;display:grid;place-items:center}
+.nav:disabled{opacity:.2}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#ring{display:block;width:min(56vw,216px);margin:16px auto 8px}
+#ring path{fill:none;stroke:var(--line);stroke-width:15;transition:stroke .2s}
+#ring path.on{stroke:var(--amber)}
+#ring.full path{stroke:var(--hot)}
+#ring .n{font-size:76px;font-weight:800;letter-spacing:-.05em;fill:var(--text)}
+#ring .m{font-size:16px;fill:var(--soft)}
+#msg{text-align:center;min-height:44px;display:grid;place-items:center;font-weight:600;text-wrap:balance;margin-bottom:8px}
+.task{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;padding:10px 0;text-align:left;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task b{display:block;font-size:18px;font-weight:700;line-height:1.25}
+.task small{display:block;font-size:14px;color:var(--soft)}
+.task .again{color:var(--hot)}
+.box{width:32px;height:32px;flex:none;border:2px solid #5d574d;border-radius:9px;display:grid;place-items:center;transition:background .15s}
+.box svg{width:20px;height:20px;fill:none;stroke:var(--bg);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.task[aria-checked=true] .box{background:var(--amber);border-color:var(--amber)}
+.task[aria-checked=true] .box svg{opacity:1}
+.task:active .box{transform:scale(.9)}
+h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:34px}
+#stats{color:var(--soft);margin:4px 0 14px}
+#stats b{color:var(--text);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(7,1fr) 1.15fr;gap:5px;text-align:center}
+.wd{font-size:13px;color:var(--soft)}
+.day{position:relative;overflow:hidden;min-height:44px;border-radius:8px;background:var(--card);font-size:15px;font-weight:600}
+.day i{position:absolute;left:0;right:0;bottom:0;background:#7a5120}
+.day span{position:relative}
+.day.full i{background:var(--hot)}
+.day.full{color:#1a1000;font-weight:800}
+.day.future{color:#7d776c;cursor:default}
+.day.now{box-shadow:inset 0 0 0 2px var(--hot)}
+.day.sel{outline:2px solid var(--text);outline-offset:1px}
+.avg{align-self:center;font-size:15px;font-weight:700}
+.avg.leeg{color:#5d574d}
+footer{margin-top:24px;display:flex;justify-content:center;gap:12px}
+.link{min-height:44px;padding:0 10px;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+dialog{margin:auto;width:min(92vw,420px);border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card);color:var(--text)}
+dialog::backdrop{background:#000b}
+dialog h3{font-size:20px;font-weight:800;margin-bottom:6px}
+textarea{width:100%;height:120px;margin:14px 0 6px;padding:10px;font:16px/1.4 ui-monospace,monospace;border:1px solid #5d574d;border-radius:10px;background:var(--bg);color:var(--text)}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1;min-height:48px;border-radius:10px;font-weight:700;border:1px solid var(--line)}
+.row .main{background:var(--amber);border-color:var(--amber);color:var(--bg)}
+#err{min-height:22px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button class="nav" id="prev" aria-label="Vorige dag"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="title"><h1 id="dag"></h1><p class="date" id="date"></p></div>
+  <button class="nav" id="next" aria-label="Volgende dag"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</header>
+<svg id="ring" viewBox="0 0 220 220" role="img"></svg>
+<p id="msg" aria-live="polite"></p>
+<div id="tasks"></div>
+<h2>Alle 75 dagen</h2>
+<p id="stats"></p>
+<div class="grid" id="grid"></div>
+<footer><button class="link" id="backup">Backup</button><button class="link" id="today">Naar vandaag</button></footer>
+
+<dialog id="dlg" aria-labelledby="dlgt">
+  <h3 id="dlgt">Backup</h3>
+  <p>Kopieer deze code en bewaar 'm in je notities. Nieuwe telefoon? Plak 'm hier en kies terugzetten.</p>
+  <textarea id="code" aria-label="Backupcode" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+  <p id="err" role="status"></p>
+  <div class="row"><button class="main" id="copy">Kopieer</button><button id="restore">Terugzetten</button><button id="close">Sluiten</button></div>
+</dialog>
+
+<script>
+/* Instellingen. De volgorde van TASKS bepaalt hoe het is opgeslagen: na de start niet meer omwisselen. */
+const START = [2027, 0, 1];          // 1 januari 2027, dag 75 = 16 maart
+const DAYS = 75;
+const TASKS = [
+  {name: 'Lijf',     info: 'Getraind of gerust volgens plan, plus 10.000 stappen'},
+  {name: 'Eten',     info: 'Whole foods, binnen mijn kcal en eiwit'},
+  {name: 'Alcohol',  info: 'Niks gedronken'},
+  {name: 'Slaap',    info: '7+ uur'},
+  {name: 'Scherm',   info: 'Max 2 uur op mijn telefoon, geen doomscrollen'},
+  {name: 'Maken',    info: '20 minuten iets gemaakt'},
+  {name: 'Outbound', info: '2 persoonlijke mails', weekdays: true},   // telt niet in het weekend
+  {name: 'Journal',  info: 'Journal gedaan en 10 pagina\'s gelezen'}
+];
+const KEY = 'cas75_v1', MAXV = 2 ** TASKS.length - 1;
+
+const $ = id => document.getElementById(id);
+const dateOf = n => new Date(START[0], START[1], START[2] + n - 1);
+const todayNr = () => { const d = new Date(); return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(...START)) / 864e5) + 1; };
+const clamp = n => Math.min(DAYS, Math.max(1, n));
+const comma = x => x.toFixed(1).replace('.', ',');
+
+const valid = a => Array.isArray(a) && a.length === DAYS && a.every(v => Number.isInteger(v) && v >= 0 && v <= MAXV);
+let data;
+function load() { data = Array(DAYS).fill(0); try { const s = JSON.parse(localStorage.getItem(KEY)); if (valid(s)) data = s; } catch (e) {} }
+load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch (e) { return false; } }
+
+let now = todayNr(), sel = clamp(now);
+const counts = (n, i) => !TASKS[i].weekdays || dateOf(n).getDay() % 6 !== 0;
+const active = n => TASKS.map((_, i) => i).filter(i => counts(n, i));
+const has = (n, i) => !!(data[n - 1] >> i & 1);
+const score = n => active(n).filter(i => has(n, i)).length;
+const max = n => active(n).length;
+const full = n => score(n) === max(n);
+
+/* Vorige dag waarop dit punt telde: was het toen gemist? Dan vandaag niet weer. */
+function missedBefore(n, i) {
+  let k = n - 1;
+  while (k >= 1 && !counts(k, i)) k--;
+  return k >= 1 && !has(k, i);
+}
+
+function ring() {
+  const on = active(sel).map(i => has(sel, i)), m = on.length, step = 2 * Math.PI / m, gap = .07;
+  const pt = a => `${(110 + 96 * Math.sin(a)).toFixed(2)} ${(110 - 96 * Math.cos(a)).toFixed(2)}`;
+  $('ring').innerHTML = on.map((v, k) => `<path class="${v ? 'on' : ''}" d="M${pt(k * step + gap / 2)}A96 96 0 0 1 ${pt((k + 1) * step - gap / 2)}"/>`).join('')
+    + `<text class="n" x="110" y="128" text-anchor="middle">${score(sel)}</text><text class="m" x="110" y="154" text-anchor="middle">van de ${m}</text>`;
+  $('ring').setAttribute('class', full(sel) ? 'full' : '');
+  $('ring').setAttribute('aria-label', `${score(sel)} van de ${m} punten`);
+}
+
+function message() {
+  const c = score(sel), left = max(sel) - c;
+  if (now < 1) { const d = 1 - now; return (d === 1 ? 'Morgen begin je.' : `Nog ${d} dagen, dan begin je.`) + ' Uitproberen mag, dat wordt niet bewaard.'; }
+  if (!left) return sel === DAYS ? 'Dag 75 vol. Je hebt het gedaan.' : 'Alles binnen. Volle dag.';
+  if (sel < now) return 'Vergeten af te vinken? Dat kan nog.';
+  const again = active(sel).filter(i => !has(sel, i) && missedBefore(sel, i)).map(i => TASKS[i].name.toLowerCase());
+  if (again.length === 1) return `Vorige keer ${again[0]} gemist. Nooit twee op rij.`;
+  if (again.length) return `Vorige keer ${again.length} punten gemist. Nooit twee op rij.`;
+  return left === 1 ? 'Nog één punt voor een volle dag.' : `Nog ${left} punten voor een volle dag.`;
+}
+
+function render() {
+  $('dag').textContent = 'Dag ' + sel;
+  $('date').textContent = dateOf(sel).toLocaleDateString('nl-NL', {weekday: 'long', day: 'numeric', month: 'long'});
+  $('prev').disabled = sel <= 1;
+  $('next').disabled = sel >= clamp(now);
+  ring();
+  $('msg').textContent = message();
+  [...$('tasks').children].forEach((b, i) => {
+    const on = has(sel, i), again = now >= 1 && !on && missedBefore(sel, i);
+    b.hidden = !counts(sel, i);
+    b.setAttribute('aria-checked', on);
+    b.querySelector('.again').textContent = again ? 'Vorige keer gemist' : '';
+  });
+
+  const past = Math.min(now, DAYS);
+  let pts = 0, fulls = 0;
+  for (let n = 1; n <= past; n++) { pts += score(n); if (full(n)) fulls++; }
+  const left = Math.max(0, DAYS - Math.max(0, now - 1));
+  $('stats').innerHTML = `<b>${pts}</b> punten, <b>${fulls}</b> volle ${fulls === 1 ? 'dag' : 'dagen'}, nog <b>${left}</b> te gaan`;
+
+  /* Rij per week, met het weekgemiddelde. Vandaag telt pas mee zodra er iets is afgevinkt. */
+  const offset = (dateOf(1).getDay() + 6) % 7;
+  let h = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo', 'gem.'].map(d => `<span class="wd">${d}</span>`).join('') + '<span></span>'.repeat(offset);
+  let sum = 0, cnt = 0;
+  for (let n = 1; n <= DAYS; n++) {
+    const s = score(n), m = max(n), f = full(n);
+    const cls = ['day', f && 'full', n === sel && 'sel', n === now && 'now', n > now && 'future'].filter(Boolean).join(' ');
+    h += `<button class="${cls}" data-n="${n}" aria-label="Dag ${n}, ${s} van de ${m}" ${n > now ? 'disabled' : ''}><i style="height:${s / m * 100}%"></i><span>${n}</span></button>`;
+    if (n < now || (n === now && s)) { sum += s; cnt++; }
+    const col = (offset + n - 1) % 7;
+    if (col === 6 || n === DAYS) {
+      h += '<span></span>'.repeat(6 - col) + `<span class="avg${cnt ? '' : ' leeg'}">${cnt ? comma(sum / cnt) : '·'}</span>`;
+      sum = cnt = 0;
+    }
+  }
+  $('grid').innerHTML = h;
+  $('today').hidden = sel === clamp(now);
+  $('backup').hidden = now < 1;
+}
+
+$('tasks').innerHTML = TASKS.map((t, i) => `<button class="task" role="checkbox" data-i="${i}"><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5L19.5 7"/></svg></span><span><b>${t.name}</b><small>${t.info}</small><small class="again"></small></span></button>`).join('');
+$('tasks').onclick = e => {
+  const b = e.target.closest('.task'); if (!b) return;
+  tick();
+  const old = data[sel - 1];
+  data[sel - 1] ^= 1 << b.dataset.i;
+  const ok = now < 1 || save();               // voor de start: oefenen, niet bewaren
+  if (!ok) data[sel - 1] = old;
+  render();
+  if (!ok) $('msg').textContent = 'Opslaan lukt niet. Staat privémodus aan?';
+};
+function go(n, top) { sel = n; render(); if (top) scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
+$('prev').onclick = () => go(sel - 1);
+$('next').onclick = () => go(sel + 1);
+$('today').onclick = () => go(clamp(now), true);
+$('grid').onclick = e => { const b = e.target.closest('.day'); if (b) go(+b.dataset.n, true); };
+
+/* Nieuwe dag terwijl de app open bleef staan. Een tik na middernacht blijft op de dag die in beeld was. */
+function tick() { const t = todayNr(); if (t !== now) { if (now < 1) load(); now = t; render(); } }
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; const was = sel === clamp(now); tick(); if (was && sel !== clamp(now)) go(clamp(now)); });
+setInterval(tick, 30000);
+
+/* Backup: twee tekens per dag */
+const encode = () => 'C75-' + data.map(v => v.toString(16).padStart(2, '0')).join('');
+let zeker = false;
+function sure(v) { zeker = v; $('restore').textContent = v ? 'Ja, vervang' : 'Terugzetten'; }
+$('backup').onclick = () => { $('code').value = encode(); $('err').textContent = ''; sure(false); $('dlg').showModal(); };
+$('close').onclick = () => $('dlg').close();
+$('copy').onclick = async () => {
+  $('code').value = encode(); sure(false);
+  try { await navigator.clipboard.writeText($('code').value); $('err').textContent = 'Gekopieerd.'; }
+  catch (e) { $('code').select(); $('err').textContent = 'Kopieer de geselecteerde code zelf even.'; }
+};
+$('code').oninput = () => sure(false);
+$('restore').onclick = () => {
+  const m = $('code').value.replace(/\s/g, '').match(/^C75-([0-9a-f]{150})$/i);
+  if (!m) { sure(false); $('err').textContent = 'Deze code klopt niet. Plak de hele code, vanaf C75.'; return; }
+  if (!zeker) { sure(true); $('err').textContent = 'Dit vervangt alles wat nu is afgevinkt. Zeker weten?'; return; }
+  const old = data; data = m[1].match(/../g).map(x => parseInt(x, 16));
+  if (!save()) { data = old; sure(false); $('err').textContent = 'Opslaan lukt niet op deze telefoon.'; return; }
+  render(); $('dlg').close();
+};
+
+render();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

@@ -10,6 +10,7 @@ Blok 3 (vanaf 28 december 2026): cut naar ~90 kg. 3x full body (rond een uur, ex
 |---|---|---|
 | `index.html` | **Training** | Hoofd-app. Amber thema, 3x full body + 3 runs, progressie-coach, cut-macro's (2.900 kcal, loopdag 3.100). |
 | `fit-app.html` | **Fit** | Losse tweede app. Roze thema, Pilates/Upper/Core/Hyrox/Billen en Benen. Eigen opslag en lagere macro's. |
+| `75/` | **75 Hard** | 75 dagen challenge vanaf 1 januari 2027: 8 dagpunten (7 in het weekend), weekgemiddelde en backupcode. Eigen opslag (`cas75_v1`). |
 
 De twee apps staan los van elkaar: ze gebruiken een eigen opslagsleutel, dus hun data loopt niet door elkaar.
 
